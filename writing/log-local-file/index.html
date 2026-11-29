@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Local File Logging - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Local File Logging</h1>
+            <p class="date">2016</p>
+<p>Here is a small function to log to a local file in python, 
+I use it all the time.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">#  py:2.7, 3.5</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_local_logger</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Log to local .log file</span>
+<span class="sd">    """</span>
+
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
+    <span class="n">hdlr</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">FileHandler</span><span class="p">(</span><span class="vm">__file__</span> <span class="o">+</span> <span class="s1">'.log'</span><span class="p">)</span>
+
+    <span class="n">time_name_fmt</span> <span class="o">=</span> <span class="s1">'</span><span class="si">%(asctime)s</span><span class="s1">|</span><span class="si">%(name)s</span><span class="s1">|</span><span class="si">%(filename)s</span><span class="s1">'</span>
+    <span class="n">log_detail_fmt</span> <span class="o">=</span> <span class="s1">':</span><span class="si">%(lineno)s</span><span class="s1">|</span><span class="si">%(levelname)s</span><span class="s1">|</span><span class="si">%(message)s</span><span class="s1">'</span>
+    <span class="n">logging_format</span> <span class="o">=</span> <span class="n">time_name_fmt</span> <span class="o">+</span> <span class="n">log_detail_fmt</span>
+
+    <span class="n">formatter</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="n">logging_format</span><span class="p">)</span>
+    <span class="n">hdlr</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">formatter</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">hdlr</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">logger</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="o">&gt;&gt;</span> <span class="n">local_logger</span> <span class="o">=</span> <span class="n">get_local_logger</span><span class="p">()</span>
+<span class="o">&gt;&gt;</span> <span class="n">local_logger</span><span class="o">.</span><span class="n">INFO</span><span class="p">(</span><span class="s2">"Logging to local file!"</span><span class="p">)</span>
+</code></pre></div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Code Comments of Intent - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Code Comments of Intent</h1>
+            <p class="date">2014</p>
+<p>Im sure this is already known within the wider software community but nevertheless it is a realization that I have recently reached. That there are Code Comments that explain function and comments that illustrate intent.</p>
+<p>Many times while taking a look at open source code, I would know what is happening(syntax, function etc) but then spend extra time trying to understand the intent of the code. To understand why such a decision was made and how it would impact other parts of the code.</p>
+<p>I believe comments that explain intent are just as important as those that explain function. like the following.
+```python
+elif self.mode == 'reset':
+    #at 'reset',self.elapsed_time return value is expected.
+    #no additional work needs to be done</p>
+<div class="codehilite"><pre><span></span><code>return self.elapsed_time()
+</code></pre></div>
+
+<p>```</p>
+<p>Comments like these aide the reader in figuring out why another programmer made the decisions they did. Like hearing the inner monologue of your fellow programer when he wrote the code you are now reading.</p>
+        </div>
+    </div>
+</body>
+
+</html>

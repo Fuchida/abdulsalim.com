@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Joining URL Paths - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Joining URL Paths</h1>
+            <p class="date">2016</p>
+<p>When you want to join an absolute url path <code>http://domain.com</code> with a relative path
+<code>/authenticate</code> changes are you'd want do something like this</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># py:2.7</span>
+<span class="n">absolute</span> <span class="o">=</span> <span class="s2">"http://domain.com"</span>
+<span class="n">relative</span> <span class="o">=</span> <span class="s2">"/authenticate"</span>
+
+<span class="n">joined_path</span> <span class="o">=</span> <span class="n">absolute</span> <span class="o">+</span> <span class="n">absolute</span>
+<span class="c1"># http://domain.com/authenticate</span>
+</code></pre></div>
+
+<p>Problems would occur if the absolute path changes to <code>http://domain.com/</code> or
+to <code>http://domain.com/index.html</code>.</p>
+<p>A better option would be to use <code>urljoin</code> to properly handle both of the above cases.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># py:2.7</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urlparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">urljoin</span>
+
+<span class="n">absolute</span> <span class="o">=</span> <span class="s2">"http://domain.com"</span>
+<span class="n">relative</span> <span class="o">=</span> <span class="s2">"/authenticate"</span>
+
+<span class="n">joined_path</span> <span class="o">=</span> <span class="n">urljoin</span><span class="p">(</span><span class="s2">"http://domain.com/index.html"</span><span class="p">,</span> <span class="s2">"/authenticate"</span><span class="p">)</span>
+<span class="c1"># "http://domain.com/authenticate"</span>
+</code></pre></div>
+        </div>
+    </div>
+</body>
+
+</html>

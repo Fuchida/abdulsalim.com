@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Creating String Pairs with Python - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Creating String Pairs with Python</h1>
+            <p class="date">2016</p>
+<h3>Description:</h3>
+<p>Complete the solution so that it splits the string into pairs of two characters. 
+If the string contains an odd number of characters then it should replace the missing second 
+character of the final pair with an underscore ('_').</p>
+<div class="codehilite"><pre><span></span><code><span class="n">solution</span><span class="p">(</span><span class="s1">'abc'</span><span class="p">)</span> <span class="c1"># should return ['ab', 'c_']</span>
+<span class="n">solution</span><span class="p">(</span><span class="s1">'abcdef'</span><span class="p">)</span> <span class="c1"># should return ['ab', 'cd', 'ef']</span>
+</code></pre></div>
+
+<h3>Solution:</h3>
+<div class="codehilite"><pre><span></span><code>    <span class="c1"># py:3.4</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">solution</span><span class="p">(</span><span class="n">letters</span><span class="p">):</span>
+
+    <span class="n">split_letters</span> <span class="o">=</span> <span class="p">[</span> <span class="n">letters</span><span class="p">[</span><span class="n">index</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">letters</span><span class="p">[</span><span class="n">index</span><span class="p">]</span> \
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">))</span> <span class="k">if</span> <span class="n">index</span> <span class="o">%</span> <span class="mi">2</span> <span class="p">]</span> 
+
+    <span class="k">if</span>  <span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">split_letters</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">letters</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'_'</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">split_letters</span>
+</code></pre></div>
+
+<h3>Source:</h3>
+<p><a href="https://www.codewars.com/kata/split-strings/python" title="CodeWars">CodeWars</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

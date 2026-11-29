@@ -3,3 +3,5 @@ local
 
 # Files
 .ds_store
+.venv
+__pycache__

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Counting Set Bits - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Counting Set Bits</h1>
+            <p class="date">2016</p>
+<h3>Description:</h3>
+<p>Write a function that takes an (unsigned) integer as input, 
+and returns the number of bits that are equal to one in the binary representation of that number.</p>
+<p>The binary representation of 1234 is 10011010010, so the function should return 5 in this case. 
+Because there are five "1" or bits that are set in 10011010010.</p>
+<h3>Solution:</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">countBits</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">bin</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"1"</span><span class="p">)</span>
+</code></pre></div>
+
+<h3>Source:</h3>
+<p><a href="https://www.codewars.com/kata/bit-counting/python" title="CodeWars">CodeWars</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

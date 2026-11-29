@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Find the difference between two dictionaries/json - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Find the difference between two dictionaries/json</h1>
+            <p class="date">2021-09-13</p>
+<p>Use Python to find the difference between two dictionaries
+with nested dictionaries.</p>
+<div class="codehilite"><pre><span></span><code><span class="sd">"""</span>
+<span class="sd">Provided two dictiories, identify the difference in the two,</span>
+<span class="sd">ke in mind that a value may also be a dictionary</span>
+<span class="sd">"""</span>
+
+<span class="n">origin</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"fname"</span><span class="p">:</span><span class="s2">"abdul"</span><span class="p">,</span>
+    <span class="s2">"lname"</span><span class="p">:</span><span class="s2">"salim"</span><span class="p">,</span>
+    <span class="s2">"profession"</span><span class="p">:</span><span class="s2">"software engineer"</span><span class="p">,</span>
+    <span class="s2">"phone_number"</span><span class="p">:</span> <span class="s2">"612-360-7526"</span><span class="p">,</span>
+    <span class="s2">"address"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"street"</span><span class="p">:</span><span class="s2">"101 broad"</span><span class="p">,</span>
+            <span class="s2">"city"</span><span class="p">:</span><span class="s2">"plattsburgh"</span><span class="p">,</span>
+            <span class="s2">"state"</span><span class="p">:</span><span class="s2">"MN"</span><span class="p">,</span>
+            <span class="s2">"country"</span><span class="p">:</span><span class="s2">"US"</span><span class="p">,</span>
+                <span class="s2">"cord"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"lat"</span><span class="p">:</span><span class="s2">"110"</span><span class="p">,</span>
+                <span class="s2">"long"</span><span class="p">:</span><span class="s2">"1113"</span>
+            <span class="p">}</span>
+    <span class="p">}</span>
+
+<span class="p">}</span>
+
+<span class="n">reference</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"fname"</span><span class="p">:</span><span class="s2">"abdul"</span><span class="p">,</span>
+    <span class="s2">"lname"</span><span class="p">:</span><span class="s2">"salim"</span><span class="p">,</span>
+    <span class="s2">"profession"</span><span class="p">:</span><span class="s2">"plumber"</span><span class="p">,</span>
+    <span class="s2">"marital_status"</span><span class="p">:</span><span class="s2">"Single"</span><span class="p">,</span>
+    <span class="s2">"address"</span><span class="p">:{</span>
+            <span class="s2">"street"</span><span class="p">:</span><span class="s2">"103 broad"</span><span class="p">,</span>
+            <span class="s2">"city"</span><span class="p">:</span><span class="s2">"plattsburgh"</span><span class="p">,</span>
+            <span class="s2">"state"</span><span class="p">:</span><span class="s2">"MN"</span><span class="p">,</span>
+            <span class="s2">"country"</span><span class="p">:</span><span class="s2">"US"</span><span class="p">,</span>
+            <span class="s2">"cord"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"lat"</span><span class="p">:</span><span class="s2">"110"</span><span class="p">,</span>
+                <span class="s2">"long"</span><span class="p">:</span><span class="s2">"1112"</span>
+            <span class="p">}</span>
+    <span class="p">}</span>
+
+<span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">origin</span><span class="p">,</span> <span class="n">reference</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">origin</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">reference</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"-</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">origin</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+
+        <span class="k">if</span> <span class="n">origin</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">!=</span> <span class="n">reference</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"+</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">reference</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">reference</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">([</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">origin</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="nb">dict</span><span class="p">),</span>\
+                                            <span class="nb">isinstance</span><span class="p">(</span><span class="n">reference</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="nb">dict</span><span class="p">)]):</span>
+            <span class="n">compare</span><span class="p">(</span><span class="n">origin</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">reference</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+
+    <span class="k">for</span> <span class="n">ref_key</span> <span class="ow">in</span> <span class="n">reference</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">ref_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">origin</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"+</span><span class="si">{</span><span class="n">ref_key</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">reference</span><span class="p">[</span><span class="n">ref_key</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">compare</span><span class="p">(</span><span class="n">origin</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+</code></pre></div>
+        </div>
+    </div>
+</body>
+
+</html>
