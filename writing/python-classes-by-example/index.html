@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Python Classes by Example - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Python Classes by Example</h1>
+            <p class="date">2016</p>
+<h3>Basic structure of a class</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># py:3.5</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Person</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">gender</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gender</span> <span class="o">=</span> <span class="n">gender</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_gender</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gender</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="si">%s</span><span class="s2"> is a </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_name</span><span class="p">(),</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_gender</span><span class="p">())</span>
+</code></pre></div>
+
+<h3>Subclassing</h3>
+<div class="codehilite"><pre><span></span><code># py:3.5
+class Citizen(Person):
+
+    def __init__(self, name, country, gender):
+        super.__init__(self, name, gender)
+        self.country = country
+
+    def get_nationality(self):
+        return self.country
+
+class SecretAgent(Citizen):
+
+    def __init__(self, name, country, gender, isActive):
+        super().__init__(name, country, gender)
+        self.isActive = isActive
+    # Method overriding
+    def get_name(self):
+        return "###Redacted###"
+
+    def get_gender(self):
+        return "###Redacted###"
+
+    def get_nationality(self):
+        return "###Redacted###"
+
+    def get_status(self):
+        return self.isActive
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>&gt;&gt;&gt; jack = Citizen("Jack", "Tanzania", "Male")
+&gt;&gt;&gt; print jack.get_name()
+Jack
+
+&gt;&gt;&gt; Light909 = SecretAgent("Jane", "Ukraine", "Female", False)
+&gt;&gt;&gt; Dark552 = SecretAgent("Jim", "Spain", "Male", True)
+&gt;&gt;&gt; print Light909.get_name()
+###Redacted###
+</code></pre></div>
+        </div>
+    </div>
+</body>
+
+</html>

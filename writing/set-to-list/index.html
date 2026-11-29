@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Set to List Conversion - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Set to List Conversion</h1>
+            <p class="date">2021-09-13</p>
+<p>Today I learned that converting an ordered list to a set 
+and back to a list does not maintain the original order.</p>
+<div class="codehilite"><pre><span></span><code>&gt;&gt;&gt;<span class="w"> </span><span class="o">[</span><span class="m">32</span>.0,36.0,39.0,40.0<span class="o">]</span>
+<span class="o">[</span><span class="m">32</span>.0,<span class="w"> </span><span class="m">36</span>.0,<span class="w"> </span><span class="m">39</span>.0,<span class="w"> </span><span class="m">40</span>.0<span class="o">]</span>
+
+&gt;&gt;&gt;<span class="w"> </span>set<span class="o">([</span><span class="m">32</span>.0,36.0,39.0,40.0<span class="o">])</span>
+<span class="o">{</span><span class="m">32</span>.0,<span class="w"> </span><span class="m">40</span>.0,<span class="w"> </span><span class="m">36</span>.0,<span class="w"> </span><span class="m">39</span>.0<span class="o">}</span>
+
+&gt;&gt;&gt;<span class="w"> </span>list<span class="o">(</span>set<span class="o">([</span><span class="m">32</span>.0,36.0,39.0,40.0<span class="o">]))</span>
+<span class="o">[</span><span class="m">32</span>.0,<span class="w"> </span><span class="m">40</span>.0,<span class="w"> </span><span class="m">36</span>.0,<span class="w"> </span><span class="m">39</span>.0<span class="o">]</span>
+</code></pre></div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Save terminal output to a file - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Save terminal output to a file</h1>
+            <p class="date">2017</p>
+<p>All output will be sent to terminal
+and file.</p>
+<div class="codehilite"><pre><span></span><code>bash-4.2$<span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="p">|&amp;</span><span class="w"> </span>tee<span class="w"> </span>output.txt
+</code></pre></div>
+
+<p>Append to existing file</p>
+<div class="codehilite"><pre><span></span><code>bash-4.2$<span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="p">|&amp;</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>output.txt
+</code></pre></div>
+
+<p><a href="https://askubuntu.com/a/731237">Source: Stackoverflow</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

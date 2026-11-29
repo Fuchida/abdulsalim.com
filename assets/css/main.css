@@ -41,11 +41,65 @@ name{
 }
 
 .container {
-    width: 780px;
-    margin: 80px auto
+    max-width: 780px;
+    margin: 80px auto;
+    padding: 0 16px;
 }
 
 .content {
     margin: auto;
-    width: 685px;
+    max-width: 685px;
+}
+
+.writing {
+    margin-top: 40px;
+}
+
+.writing h2, .post h1 {
+    font-family: "museo-sans-condensed", Georgia, sans-serif;
+    font-weight: 700;
+    color: #021421;
+}
+
+.writing ul {
+    list-style: none;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.post p, .post li {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.post .date {
+    color: #6b7680;
+    margin-top: -10px;
+}
+
+.post pre, .post code {
+    font-size: 15px;
+}
+
+.post pre {
+    padding: 12px 16px;
+    overflow-x: auto;
+    border-radius: 6px;
+}
+
+.post :not(pre) > code {
+    background: #f3f4f6;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.codehilite {
+    background: #f6f8fa;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .container { margin: 40px auto; }
+    p { font-size: 18px; line-height: 1.7; }
 }

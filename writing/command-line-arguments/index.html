@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Python Command line arguments - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Python Command line arguments</h1>
+            <p class="date">2017</p>
+<p>Here is some simple code that allows you 
+to call different functions based on user provided options.</p>
+<p>There are more robust tools out there but if you just want
+something quick this should be enough.</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 3.x.py</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">sys</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_option_a</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello from option A !"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run_option_b</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello from option B !"</span><span class="p">)</span> 
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-a'</span><span class="p">:</span>
+            <span class="n">run_option_a</span><span class="p">()</span>
+
+        <span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-b'</span><span class="p">:</span>
+            <span class="n">run_option_b</span><span class="p">()</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Unrecognized command'</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span> <span class="p">(</span><span class="s1">'* Please enter -a for option A or -b for option B'</span><span class="p">)</span>
+
+<span class="c1"># Usage:</span>
+    <span class="n">python</span> <span class="n">file_name</span><span class="o">.</span><span class="n">py</span> <span class="o">-</span><span class="n">a</span>
+    <span class="n">python</span> <span class="n">file_name</span><span class="o">.</span><span class="n">py</span> <span class="o">-</span><span class="n">b</span>
+</code></pre></div>
+        </div>
+    </div>
+</body>
+
+</html>

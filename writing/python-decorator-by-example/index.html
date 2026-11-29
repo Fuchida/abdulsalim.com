@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Python Decorator by Example - Abdul Salim</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/assets/css/main.css" media="screen" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/code.css" media="screen" rel="stylesheet" type="text/css" />
+    <meta name="author" content="Abdul Salim <abdlsalim@gmail.com>">
+    <script type="text/javascript" src="//use.typekit.net/jsx3lln.js"></script>
+    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="content post">
+            <p class="back"><a href="/">&larr; Abdul Salim</a></p>
+            <h1>Python Decorator by Example</h1>
+            <p class="date">2018</p>
+<p>A Python decorator allows you to execute some code before
+and after the wrapped function is executed.</p>
+<p>We typically use decorators for validation, logging, introspection or whenever
+we need to extend the functionality of an existing function without modifying it directly.</p>
+<h3>Basic Setup for a decorator</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># py:3</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">logger</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrap</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwards</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s2">"House"</span> <span class="ow">in</span> <span class="n">args</span><span class="p">:</span>
+            <span class="nb">print</span> <span class="s2">"House Logging"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span> <span class="s2">"logging"</span>
+        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwards</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">wrap</span>
+
+<span class="nd">@logger</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">(</span><span class="n">word</span><span class="p">):</span>
+    <span class="nb">print</span> <span class="n">word</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>say_hello("House")
+&gt;&gt; House Logging
+&gt;&gt; House
+</code></pre></div>
+        </div>
+    </div>
+</body>
+
+</html>
