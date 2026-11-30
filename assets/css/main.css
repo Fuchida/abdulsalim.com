@@ -103,3 +103,8 @@ name{
     .container { margin: 40px auto; }
     p { font-size: 18px; line-height: 1.7; }
 }
+
+.intro p {
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
